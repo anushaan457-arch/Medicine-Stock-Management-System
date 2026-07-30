@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Stock Management System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:url("/static/images/dashboard-bg.jpg") no-repeat center center fixed;
+    background-size:cover;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    color:white;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:18px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ffd54f;
+}
+
+.hero{
+    height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    padding:50px;
+    border-radius:25px;
+    width:80%;
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 40px;
+    background:#0d6efd;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:20px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#084298;
+    transform:scale(1.05);
+}
+
+.features{
+    width:90%;
+    margin:auto;
+    padding:60px 0;
+}
+
+.features h2{
+    color:white;
+    text-align:center;
+    margin-bottom:40px;
+    font-size:38px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:45px;
+    color:#ffd54f;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+footer{
+    text-align:center;
+    color:white;
+    padding:20px;
+    background:rgba(0,0,0,.4);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+💊 Pharmacy MSMS
+</div>
+
+<nav>
+<a href="/">Home</a>
+<a href="/login">Login</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Medicine Stock Management System</h1>
+
+<p>
+A smart pharmacy management solution to manage medicines, suppliers,
+workers, attendance and inventory with real-time stock tracking,
+expiry monitoring and interactive dashboard reports.
+</p>
+
+<a href="/login" class="btn">Get Started</a>
+
+
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>System Features</h2>
+
+<div class="feature-grid">
+
+<div class="card">
+<i class="fa fa-pills"></i>
+<h3>Medicine Management</h3>
+<p>Add, update, search and manage medicine details easily.</p>
+</div>
+
+<div class="card">
+<i class="fa fa-boxes-stacked"></i>
+<h3>Stock Management</h3>
+<p>Track Stock In, Stock Out and low stock medicines.</p>
+</div>
+
+<div class="card">
+<i class="fa fa-calendar-check"></i>
+<h3>Attendance</h3>
+<p>Manage worker attendance and salary records efficiently.</p>
+</div>
+
+<div class="card">
+<i class="fa fa-chart-column"></i>
+<h3>Dashboard Reports</h3>
+<p>Visualize medicine statistics with interactive charts.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Medicine Stock Management System | Developed using Flask, Python & SQLite
+
+</footer>
+
+</body>
+</html>

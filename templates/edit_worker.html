@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Worker</title>
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.container{
+    width:450px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Edit Worker</h2>
+
+<form method="POST">
+
+<input type="text" name="full_name" value="{{ worker[1] }}" required>
+
+<input type="text" name="position" value="{{ worker[2] }}" required>
+
+<input type="text" name="phone" value="{{ worker[3] }}">
+
+<input type="email" name="email" value="{{ worker[4] }}">
+
+<input type="number" name="salary" value="{{ worker[5] }}">
+
+<button type="submit">Update Worker</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

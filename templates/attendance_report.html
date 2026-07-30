@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Report</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:30px;
+        }
+
+        .container{
+            width:900px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#0d6efd;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        a{
+            text-decoration:none;
+            color:white;
+            background:#198754;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>📅 Attendance Report</h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Worker Name</th>
+<th>Position</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for record in records %}
+
+<tr>
+<td>{{ record[0] }}</td>
+<td>{{ record[1] }}</td>
+<td>{{ record[2] }}</td>
+<td>{{ record[3] }}</td>
+<td>
+
+<a href="/edit_attendance/{{ record[4] }}">✏️ Edit</a>
+
+|
+
+<a href="/delete_attendance/{{ record[4] }}"
+onclick="return confirm('Delete this attendance record?')">
+
+🗑 Delete
+
+</a>
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<center>
+<a href="/attendance">⬅ Back to Attendance</a>
+</center>
+
+</div>
+
+</body>
+</html>

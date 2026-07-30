@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Attendance</title>
+</head>
+<body>
+
+<h2>Edit Attendance</h2>
+
+<form method="POST">
+
+<p><strong>Worker:</strong> {{ attendance[1] }}</p>
+<p><strong>Position:</strong> {{ attendance[2] }}</p>
+<p><strong>Date:</strong> {{ attendance[3] }}</p>
+
+<select name="status">
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+    <option value="Late">Late</option>
+    <option value="Leave">Leave</option>
+</select>
+
+<br><br>
+
+<button type="submit">Update Attendance</button>
+
+</form>
+
+<br>
+
+<a href="/attendance_report">⬅ Back</a>
+
+</body>
+</html>

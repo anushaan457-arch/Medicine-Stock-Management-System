@@ -1,0 +1,55 @@
+@app.route("/delete_medicine/<int:id>")
+def delete_medicine(id):
+
+    if "user" not in session:
+        return redirect("/login")
+
+    conn = sqlite3.connect("medicine_stock.db")
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM medicines WHERE id = ?", (id,))
+
+    conn.commit()
+    conn.close()
+
+    return redirect("/view_medicines")
+
+
+@app.route("/edit_medicine/<int:id>", methods=["GET", "POST"])
+def edit_medicine(id):
+
+    if "user" not in session:
+        return redirect("/login")
+
+    conn = sqlite3.connect("medicine_stock.db")
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+
+        medicine_name = request.form["medicine_name"]
+        quantity = request.form["quantity"]
+        price = request.form["price"]
+        expiry_date = request.form["expiry_date"]
+        supplier = request.form["supplier"]
+
+        cursor.execute("""
+        UPDATE medicines
+        SET medicine_name=?,
+            quantity=?,
+            price=?,
+            expiry_date=?,
+            supplier=?
+        WHERE id=?
+        """, (medicine_name, quantity, price, expiry_date, supplier, id))
+
+        conn.commit()
+        conn.close()
+
+        return redirect("/view_medicines")
+
+    cursor.execute("SELECT * FROM medicines WHERE id=?", (id,))
+    medicine = cursor.fetchone()
+
+    conn.close()
+
+    return render_template("edit_medicine.html", medicine=medicine)

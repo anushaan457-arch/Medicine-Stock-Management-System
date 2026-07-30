@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workers</title>
+
+    <style>
+
+    body{
+        font-family:Arial;
+        background:#f4f4f4;
+        padding:30px;
+    }
+
+    h1{
+        text-align:center;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        background:white;
+    }
+
+    th{
+        background:#0d6efd;
+        color:white;
+        padding:12px;
+    }
+
+    td{
+        padding:10px;
+        text-align:center;
+        border-bottom:1px solid #ddd;
+    }
+
+    a{
+        text-decoration:none;
+        padding:8px 15px;
+        background:#198754;
+        color:white;
+        border-radius:6px;
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>👨‍⚕️ Workers List</h1>
+
+<br>
+
+<a href="/add_worker">➕ Add Worker</a>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Full Name</th>
+<th>Position</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Salary (₹)</th>
+<th>Actions</th>
+</tr>
+
+{% for worker in workers %}
+
+<tr>
+
+<td>{{ worker[0] }}</td>
+<td>{{ worker[1] }}</td>
+<td>{{ worker[2] }}</td>
+<td>{{ worker[3] }}</td>
+<td>{{ worker[4] }}</td>
+<td>₹{{ worker[5] }}</td>
+
+<td>
+
+<a href="/edit_worker/{{ worker[0] }}">✏️ Edit</a>
+
+|
+
+<a href="/delete_worker/{{ worker[0] }}"
+onclick="return confirm('Delete this worker?')">
+
+🗑 Delete
+
+</a>
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>
